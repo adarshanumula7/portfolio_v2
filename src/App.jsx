@@ -1,24 +1,9 @@
-import Header from './src/components/Header.jsx';
-
-
-function Footer() {
-    return (
-        <footer>
-            <p>&copy; 2026 My App. All rights reserved.</p>
-        </footer>
-    );
-}
+import Home from "./pages/Home"
 
 function App() {
     return (
         <>
-            <Header />
-
-            <main>
-                <p>Hello, World!</p>
-            </main>
-
-            <Footer />
+            <Home className="bg-dark"/>
         </>
     );
 }

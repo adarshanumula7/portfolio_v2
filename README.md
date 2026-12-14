@@ -17,28 +17,16 @@ A personal portfolio project built with React and Vite. The current app is a sim
 ├── src/
 │   ├── components/Header.jsx  # Stores reusable components that will make a page/section later
 │   ├── components/HeadlineCard.jsx
-│   ├── components/AboutDescriptionCard.jsx
-│   ├── components/RolesCard.jsx
-│   ├── components/ExperienceCard.jsx
+│   ├── components/AboutSection.jsx
+│   ├── components/ProfessionalExperience.jsx
 │   ├── components/DomainLevelSkillCard.jsx
 │   ├── components/ProjectCard.jsx
 │   ├── components/EducationCard.jsx
+│   ├── components/AchievementCard.jsx
 │   ├── components/ContactCard.jsx
 │   ├── components/Footer.jsx
-│   ├── pages/HeadlineSection.jsx      # creates all pages/modules before adding to 'App.jsx'
-│   ├── pages/AboutSection.jsx
-│   ├── pages/ProfessionalExperience.jsx
-│   ├── pages/TechnicalSkills.jsx
-│   ├── pages/Projects.jsx
-│   ├── pages/Education.jsx
-│   ├── pages/Contact.jsx
-│   ├── data/headline.json        # Stores all user data to be displayed in website.
-│   ├── data/about.json
-│   ├── data/professionalExperience.json
-│   ├── data/skills.json
-│   ├── data/projects.json
-│   ├── data/education.json
-│   ├── data/contactDetails.json
+│   ├── pages/Home.jsx      # creates all pages/modules before adding to 'App.jsx'
+│   ├── data/profile.js        # Stores all user data to be displayed in website.
 │   ├── main.jsx     # React entry point
 │   └── App.jsx      # Top-level application component
 ├── package.json     # Dependencies and npm scripts
