@@ -5,18 +5,20 @@ import AboutSection from "../components/AboutSection"
 
 function Home() {
     const navs = [{
-        sectionRef: "#About",
-        sectionName: "About"
+        sectionRef: "#about",
+        sectionName: "about"
     }];
 
     return (
-        <>
-            <Header className="container m-2" navs={navs}/>
-            
-            <AboutSection id="About" />
+        <div className="d-flex flex-column min-vh-100">
+            <Header navs={navs}/>
 
+            <div className="flex-grow-1">
+                <AboutSection id="About" />
+            </div>
+            
             <Footer />
-        </>
+        </div>
     )
 }
 

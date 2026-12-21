@@ -1,6 +1,26 @@
+/* Theme Colors */
+:root {
+    --navy: #0b1f3a;
+    --navy-light: #173b65;
+    --section-bg: #f3f6fb;
+    --section-container-bg: #e5e5e5;
+    --card-border: #dce5f0;
+    --accent-bg: #e8f0fb;
+}
+
+/*Theme Utility */
+.text-navy {
+    color: var(--navy) !important;
+}
+
 /* Dark blue background */
 .bg-navy {
     background-color: #0b1f3a;
+}
+
+/* Navigation hover effect */
+.bg-navy .nav-link:hover {
+    color: #8ecaff !important;
 }
 
 /* Account for fixed header */
@@ -18,7 +38,49 @@ section {
     scroll-margin-top: 90px;
 }
 
-/* Navigation hover effect */
-.bg-navy .nav-link:hover {
-    color: #8ecaff !important;
+.section-container {
+    background-color: var(--section-container-bg);
+}
+
+/* About Setion */
+.about-section {
+    background-color: var(--section-bg);
+}
+
+/* About Description Card */
+.about-description-card {
+    background-color: #ffffff;
+    border: 1px solid var(--card-border);
+    border-left: 5px solid var(--navy);
+}
+
+/* Role Card */
+.role-card {
+    background-color: #ffffff;
+    border: 1px solid var(--card-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1.5rem rgba(11, 31, 58, 0.12) !important;
+}
+
+/* RoleIcon */
+.role-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    background-color: var(--accent-bg);
+    border-radius: 12px; 
+}
+
+.role-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
 }
