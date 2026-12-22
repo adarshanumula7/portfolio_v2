@@ -1,34 +1,52 @@
-
-name: Sync to Hugging Face
+name: Build and Deploy to Hugging Face Static Space
 
 permissions:
-    contents: read
+  contents: read
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
-  sync-to-hf:
-    name: Deploy to Hugging Face Space
+  deploy-to-hf:
+    name: Build React App and Deploy to HF
     runs-on: ubuntu-latest
 
     steps:
-      # Get the latest GitHub repository files
       - name: Checkout Repository
         uses: actions/checkout@v6
-        with:
-          lfs: true
 
-      # Sync files to Hugging Face
-      - name: Sync to Hugging Face
-        uses: huggingface/hub-sync@v0.3.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          github_repo_id: ${{ github.repository }}
-          huggingface_repo_id: adarsh-anumula7/my-portfolio
-          hf_token: ${{ secrets.HF_TOKEN_MY_PORTFOLIO }}
-          repo_type: space
-          space_sdk: docker
+          node-version: 20
+          cache: npm
+
+      - name: Install Dependencies & Build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Add Hugging Face Space README
+        run: |
+          cat << 'EOF' > dist/README.md
+          ---
+          title: Adarsh Anumula Portfolio
+          sdk: static
+          pinned: false
+          ---
+          EOF
+
+      - name: Push dist/ to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_MY_PORTFOLIO }}
+        run: |
+          cd dist
+          git init -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Deploy Vite build from ${{ github.sha }}"
+          git push --force https://adarsh-anumula7:${HF_TOKEN}@huggingface.co/spaces/adarsh-anumula7/my-portfolio main
