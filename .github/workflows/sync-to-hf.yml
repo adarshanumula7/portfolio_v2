@@ -31,4 +31,4 @@ jobs:
           huggingface_repo_id: adarsh-anumula7/my-portfolio
           hf_token: ${{ secrets.HF_TOKEN_MY_PORTFOLIO }}
           repo_type: space
-          space_sdk: static
+          space_sdk: docker
