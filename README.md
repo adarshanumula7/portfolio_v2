@@ -1,3 +1,12 @@
+---
+title: Adarsh Anumula Portfolio
+emoji: 💻
+colorFrom: blue
+colorTo: indigo
+sdk: static
+pinned: false
+---
+
 # Developer Portfolio v2
 
 A responsive, single-page developer portfolio built with React, Vite, and Bootstrap. Features a dark/light theme toggle, interactive spotlight cards, a `Ctrl+K` command palette, and modular data-driven sections.
