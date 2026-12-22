@@ -1,75 +1,73 @@
-# My Portfolio
+# Developer Portfolio v2
 
-A personal portfolio project built with React and Vite. The current app is a simple starter interface that can be expanded with portfolio sections such as About, Projects, and Contact.
+A responsive, single-page developer portfolio built with React, Vite, and Bootstrap. Features a dark/light theme toggle, interactive spotlight cards, a `Ctrl+K` command palette, and modular data-driven sections.
 
 ## Tech Stack
 
-- React for building the user interface with components
-- JavaScript (JSX) for application code
-- Vite for local development and production builds
-- Bootstrap is included as a dependency for optional styling
+- **React** — Component-based UI
+- **Vite** — Development server and production bundler
+- **Bootstrap 5 & Custom CSS** — Responsive layout and tokenized dark/light theming
+- **JavaScript (ES6+ / JSX)** — Application logic and interactivity
 
 ## Project Structure
 
 ```text
 .
-├── index.html       # HTML document and React mount element
+├── index.html                   # HTML entry point and root mount
+├── public/
+│   └── files/resume.pdf         # Downloadable resume PDF
 ├── src/
-│   ├── components/Header.jsx  # Stores reusable components that will make a page/section later
-│   ├── components/HeadlineCard.jsx
-│   ├── components/AboutSection.jsx
-│   ├── components/ProfessionalExperience.jsx
-│   ├── components/DomainLevelSkillCard.jsx
-│   ├── components/ProjectCard.jsx
-│   ├── components/EducationCard.jsx
-│   ├── components/AchievementCard.jsx
-│   ├── components/ContactCard.jsx
-│   ├── components/Footer.jsx
-│   ├── pages/Home.jsx      # creates all pages/modules before adding to 'App.jsx'
-│   ├── data/profile.js        # Stores all user data to be displayed in website.
-│   ├── main.jsx     # React entry point
-│   └── App.jsx      # Top-level application component
-├── package.json     # Dependencies and npm scripts
-└── package-lock.json
+│   ├── assets/icons/            # Custom icon assets (loaded dynamically)
+│   ├── components/              # Modular UI & section components
+│   │   ├── Header.jsx
+│   │   ├── HeadlineCard.jsx
+│   │   ├── AboutSection.jsx
+│   │   ├── TechnicalSkillsSection.jsx
+│   │   ├── ProfessionalExperienceSection.jsx
+│   │   ├── ProjectsSection.jsx
+│   │   ├── ProjectCard.jsx
+│   │   ├── EducationAchievementsSection.jsx
+│   │   ├── EducationCard.jsx
+│   │   ├── AchievementCard.jsx
+│   │   ├── ContactSection.jsx
+│   │   ├── ContactCard.jsx
+│   │   ├── CommandPalette.jsx
+│   │   └── Footer.jsx
+│   ├── data/                    # Portfolio content (profile.js, skills.js, portfolioData.js)
+│   ├── pages/Home.jsx           # Main page composition and scroll/shortcut listeners
+│   ├── utils/icons.js           # Dynamic icon loader with fallback support
+│   ├── style.css                # Global theme tokens and component styles
+│   ├── App.jsx                  # Theme state management and root wrapper
+│   └── main.jsx                 # React entry point and Bootstrap CSS import
+├── docker-compose.yml           # Docker Compose configuration
+└── package.json                 # Dependencies and scripts
 ```
-
-## Architecture
-
-This project uses a basic, component-based React architecture. It is currently a single-page client-side app, so there is no routing or backend.
-
-1. The browser loads `index.html`, which provides the `<div id="root">` mount point and loads `src/main.jsx`.
-2. `main.jsx` creates the React root, enables `StrictMode`, and renders the top-level `App` component.
-3. `App.jsx` defines and composes the page's UI components (currently `Header`, the main content, and `Footer`).
-4. As the portfolio grows, larger sections can be moved into reusable components under `src/components/`. Separate pages, shared data, or routing can be introduced when the app needs them.
-
-This keeps the startup code separate from the page UI and makes it straightforward to add and organize features without introducing extra architecture before it is needed.
 
 ## Getting Started
 
-Install the project dependencies:
+### Local Development
 
 ```bash
 npm install
-```
-
-Start the local development server:
-
-```bash
 npm run dev
 ```
 
-Vite prints the local URL in the terminal. Open that URL in a browser to view the app.
+Open the local URL printed by Vite (default: `http://localhost:5173`).
+
+### Using Docker
+
+```bash
+docker compose up
+```
+
+The app will be available at `http://localhost:5173`.
 
 ## Available Scripts
 
-- `npm run dev` — start the Vite development server
-- `npm run build` — create a production build in `dist/`
-- `npm run preview` — serve the production build locally (run `npm run build` first)
-
-## Styling
-
-Bootstrap is present in the dependencies, but its stylesheet is not currently imported by the app. To use Bootstrap classes, import its CSS from the application entry point (for example, `import 'bootstrap/dist/css/bootstrap.min.css';` in `src/main.jsx`).
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Create a production build in `dist/`
+- `npm run preview` — Preview the production build locally
 
 ## Deployment
 
-Build the project with `npm run build`, then deploy the generated `dist/` directory to a static hosting provider. Add the public URL here once the portfolio is deployed.
+Run `npm run build` and deploy the generated `dist/` directory to any static hosting provider (e.g., Hugging Face Spaces, GitHub Pages, Vercel, or Netlify).

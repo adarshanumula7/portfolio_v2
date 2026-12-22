@@ -1,42 +1,73 @@
-function ProfessionalExperienceSection (prop) {
-    return (
-        <section className="flex-col">
-            <span className="text-primary bg-none">03 / CAREER HISTORY</span>            
-            <h2>Professional Experience</h2>
-            <p>{prop.desc}</p>
-            {prop.experiences.map((card) => 
-                <ExperienceCard 
-                    isCurrentRole={card.isCurrentRole}
-                    role={card.role}
-                    headline={card.headline}
-                    timeline={card.timeline}
-                    desc={card.desc}
-                    skills={card.skills}
-                />
-            )}
-        </section>
-    )
+import { experienceSectionData } from "../data/portfolioData";
+import { AppIcon } from "../utils/icons";
+
+function ProfessionalExperienceSection({ id }) {
+  return (
+    <section id={id} className="section">
+      <div className="portfolio-container">
+        <div className="section-header">
+          <span className="section-eyebrow">{experienceSectionData.eyebrow}</span>
+          <h2 className="section-title">{experienceSectionData.heading}</h2>
+          <p className="section-subtitle">{experienceSectionData.desc}</p>
+        </div>
+
+        <div className="timeline">
+          <div className="timeline-progress-track" aria-hidden="true" />
+
+          {experienceSectionData.experiences.map((exp) => (
+            <ExperienceCard key={exp.id} experience={exp} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-function ExperienceCard(prop) {
-    return (
-        <section className="flex-col">
-            <div className="flex-row">
-                {prop.isCurrentRole? <p>CURRENT ROLE</p>: <></>}
-                <h3>{prop.role}</h3>
-                <p>{prop.headline}</p>
-                <p className="badge">{prop.timeline}</p>
-            </div>
+function ExperienceCard({ experience }) {
+  return (
+    <article className="timeline-item">
+      <div className="timeline-marker" aria-hidden="true" />
+      <div className="timeline-card spotlight-card">
+        <div className="timeline-card-header">
+          <div>
+            {experience.isCurrentRole && (
+              <span className="timeline-badge">Current Role</span>
+            )}
+            <h3 className="timeline-role">{experience.role}</h3>
+            <p className="timeline-company">
+              <strong>{experience.company}</strong> &bull; {experience.location}
+            </p>
+          </div>
 
-            <div className="container">
-                {prop.desc}
-            </div>
+          <div className="timeline-period">
+            <AppIcon name="icon_calendar.png" className="icon-xs" fallback="📅" />
+            <span>{experience.timeline}</span>
+          </div>
+        </div>
 
-            <div className="d-flex">
-                {prop.skills.map((skill) => <span className="badge text-bg-primary">{skill}</span>)}
-            </div>
-        </section>
-    )
+        <p className="timeline-summary">{experience.summary}</p>
+
+        <ul className="timeline-achievements">
+          {experience.achievements.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong> {item.detail}
+            </li>
+          ))}
+        </ul>
+
+        <div
+          className="timeline-tech-stack"
+          aria-label={`Technologies used at ${experience.company}`}
+        >
+          {experience.skills.map((skill) => (
+            <span key={skill} className="tech-pill">
+              {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
 }
 
 export default ProfessionalExperienceSection;

@@ -1,13 +1,13 @@
-function AchievementCard(prop) {
-    return (
-        <div className="flex-row">
-            <span className="badge text-bg-light">{prop.highlight}</span>
-            <div className="container">
-                <h3>{prop.heading}</h3>
-                <p>{prop.description}</p>
-            </div>
-        </div>
-    )
+function AchievementCard({ highlight, heading, description }) {
+  return (
+    <article className="achieve-card spotlight-card">
+      <div className="achieve-rank-badge">{highlight}</div>
+      <div className="achieve-body">
+        <h4 className="achieve-title">{heading}</h4>
+        <p className="achieve-desc">{description}</p>
+      </div>
+    </article>
+  );
 }
 
 export default AchievementCard;
