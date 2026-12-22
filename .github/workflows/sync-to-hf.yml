@@ -1,0 +1,34 @@
+
+name: Sync to Hugging Face
+
+permissions:
+    contents: read
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  sync-to-hf:
+    name: Deploy to Hugging Face Space
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get the latest GitHub repository files
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          lfs: true
+
+      # Sync files to Hugging Face
+      - name: Sync to Hugging Face
+        uses: huggingface/hub-sync@v0.3.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: adarsh-anumula7/my-portfolio
+          hf_token: ${{ secrets.HF_TOKEN_MY_PORTFOLIO }}
+          repo_type: space
+          space_sdk: static

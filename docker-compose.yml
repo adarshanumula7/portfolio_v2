@@ -1,0 +1,8 @@
+version: "1.0"
+
+services:
+  web:
+    build: .
+    container_name: my-portfolio
+    ports:
+      - "8001:80"
