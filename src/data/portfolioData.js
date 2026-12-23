@@ -130,18 +130,30 @@ export const projectsSectionData = {
     {
       id: 3,
       name: "3. Developer Portfolio v2",
-      skills: ["React", "Bootstrap", "JavaScript (ES6+)", "Node.js"],
-      links: [{
-        name: "GitHub",
-        url: "https://github.com/adarshanumula7/portfolio_v2"
-      }, {
-        name: "Live Portfolio",
-        url: "https://adarsh-anumula7-my-portfolio.static.hf.space/"
-      }],
+      skills: [
+        "React",
+        "Vite",
+        "JavaScript (ES6+)",
+        "Docker",
+        "Nginx",
+        "GitHub Actions",
+        "Hugging Face Spaces",
+      ],
+      links: [
+        {
+          name: "GitHub",
+          url: "https://github.com/adarshanumula7/portfolio_v2",
+        },
+        {
+          name: "Live Portfolio",
+          url: "https://adarsh-anumula7-my-portfolio.static.hf.space/",
+        },
+      ],
       timeline: "Dec 2026",
       highlights: [
-        "Developing a responsive, component-based full-stack portfolio using React and Bootstrap to present professional experience, technical skills, and selected projects.",
-        "Building interactive frontend functionality with JavaScript (ES6+) and Node.js backend application functionality.",
+        "Engineered a responsive, component-based portfolio using React, Vite, and JavaScript (ES6+), separating UI components from structured data files for clean maintainability and rapid content updates.",
+        "Containerized the application using Docker Compose for live-reloading local development and a multi-stage Dockerfile (Node.js build + unprivileged Nginx with SPA fallback routing) for production readiness.",
+        "Built an automated GitHub Actions CI/CD pipeline that compiles optimized production bundles and deploys directly to Hugging Face Spaces on every push to main, eliminating manual release steps.",
       ],
     },
     {
