@@ -27,7 +27,7 @@ export const profile = {
   githubLabel: "github.com/adarshanumula7",
   linkedinUrl: "https://www.linkedin.com/in/adarsh-anumula-4b0293228/",
   linkedinLabel: "linkedin.com/in/adarsh-anumula-4b0293228",
-  resume: "/files/resume.pdf",
+  resume: "src/assets/resume.pdf",
   resumeDownloadName: "Adarsh_Anumula__Resume.pdf",
 
   architectureCard: {
@@ -122,7 +122,7 @@ export const contactInfo = {
       id: "resume",
       label: "Curriculum Vitae",
       value: "Download Resume (PDF)",
-      link: "/files/resume.pdf",
+      link: "/assets/resume.pdf",
       icon: "icon_file.png",
       arrow: "↓",
       external: false,
