@@ -122,7 +122,7 @@ export const contactInfo = {
       id: "resume",
       label: "Curriculum Vitae",
       value: "Download Resume (PDF)",
-      link: "/assets/resume.pdf",
+      link: "src/assets/resume.pdf",
       icon: "icon_file.png",
       arrow: "↓",
       external: false,
