@@ -161,19 +161,32 @@ export const projectsSectionData = {
       name: "4. AI Project Architect – AI-Assisted Project Planning Platform",
       skills: [
         "Python",
-        "Groq LLM API",
+        "Streamlit",
+        "LlamaIndex",
+        "LiteLLM",
+        "FAISS",
+        "HuggingFace Embeddings",
+        "MarkItDown",
+        "RAG",
         "Prompt Engineering",
-        "Panel",
-        "Docker",
-        "GitHub Actions",
-        "Hugging Face Spaces",
+        "Pytest",
       ],
-      links: [],
-      timeline: "Dec 2026 – Present • In planning",
+      links: [
+        {
+          name: "GitHub",
+          url: "https://github.com/adarshanumula7/AI-Project-Architect"
+        },
+        {
+          name: "Live App",
+          url: "https://ai-project-architect-v1.streamlit.app/"
+        }
+      ],
+      timeline: "Dec 2026",
       highlights: [
-        "Planning an AI-powered project architect that transforms unstructured user ideas into feasible, implementation-ready software projects through guided idea discovery, requirements analysis, feasibility assessment, and Proof of Concept (PoC) planning.",
-        "Designing a structured, LLM-driven workflow to generate engineering documentation, including SRS, HLD, TDD, module breakdown, LLD, feature workflows, and project showcase documents.",
-        "Defining a modular AI orchestration architecture with task-based model selection, structured project state management, document versioning, and cross-document consistency validation.",
+        "Built a guided SDLC planning platform that turns raw project ideas into step-by-step approved engineering documentation (Discovery → SRS → HLD → TDD → LLD → Workflows) with Mermaid diagrams, copyable Markdown, and individual .md exports.",
+        "Engineered a unified LiteLLM BYOK gateway supporting OpenAI, Groq, and HuggingFace with UI model selection, session-RAM-only key isolation, tunable generation/retrieval parameters, and live API token and rate-limit tracking.",
+        "Implemented session-isolated LlamaIndex + FAISS RAG (384-dim HuggingFace embeddings) with multi-format extraction via MarkItDown, automatic zero-document bypass, and frontend validation rejecting images and scanned PDFs.",
+        "Designed portable JSON/Markdown chat-history export and session-resume recovery for stateless Streamlit deployments, backed by full SDLC traceability docs and modular pytest unit tests.",
       ],
     },
     {
